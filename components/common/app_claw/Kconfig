@@ -27,6 +27,26 @@ menu "App Claw Config"
             apps and back to the clock page; long press launches the focused
             app, or opens/closes the task panel from the clock page.
 
+    config APP_CLAW_VOICE_BUTTON_GPIO
+        int "Push-to-talk voice mode button GPIO (-1 = disabled)"
+        range -1 48
+        default -1
+        help
+            GPIO of an active-low button. Hold it for about half a second,
+            speak, then release: the speech is transcribed with Groq Whisper
+            (config field groq_api_key), sent to the agent on the "voice"
+            channel, and the reply is spoken with Google TTS. Requires an
+            audio codec and the local IM capability.
+
+    config APP_CLAW_RADIO_BUTTON_GPIO
+        int "Internet radio toggle button GPIO (-1 = disabled)"
+        range -1 48
+        default -1
+        help
+            Active-low button that starts or stops the station URL in
+            DATA/radio/station.url, falling back to SYSTEM/radio/station.url.
+            Requires an audio output device and a network connection.
+
     config APP_CLAW_MAX_TOOL_ITERATIONS
         int "Maximum tool-call iterations per turn"
         default 64

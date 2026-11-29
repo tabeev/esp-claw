@@ -64,6 +64,8 @@ static const config_field_def_t CONFIG_FIELDS[] = {
     CONFIG_FIELD("im",           feishu_app_secret),
     CONFIG_FIELD("im",           tg_bot_token),
     CONFIG_FIELD("im",           tg_allowed_chat_ids),
+    CONFIG_FIELD("im",           groq_api_key),
+    CONFIG_FIELD("im",           gemini_api_key),
     CONFIG_FIELD("im",           wechat_token),
     CONFIG_FIELD("im",           wechat_base_url),
     CONFIG_FIELD("im",           wechat_cdn_base_url),
@@ -195,6 +197,8 @@ static bool is_sensitive_config_field(const char *name)
         "qq_app_secret",
         "feishu_app_secret",
         "tg_bot_token",
+        "groq_api_key",
+        "gemini_api_key",
         "wechat_token",
         "search_brave_key",
         "search_tavily_key",
@@ -489,6 +493,7 @@ static esp_err_t config_post_handler(httpd_req_t *req)
     }
 
     err = ctx->services.save_config(config);
+    http_server_auth_refresh();
     if (err == ESP_OK && wifi_changed) {
         ESP_LOGI(TAG, "Saved Web Wi-Fi config: sta_ssid=%s ap_ssid=%s ap_behavior=%s",
                  config->wifi_ssid,
@@ -522,7 +527,7 @@ esp_err_t http_server_register_config_routes(httpd_handle_t server)
     };
 
     for (size_t i = 0; i < sizeof(handlers) / sizeof(handlers[0]); ++i) {
-        esp_err_t err = httpd_register_uri_handler(server, &handlers[i]);
+        esp_err_t err = http_server_register_guarded(server, &handlers[i]);
         if (err != ESP_OK) {
             return err;
         }

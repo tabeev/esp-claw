@@ -15,5 +15,12 @@ board. Confirmed on the device: TFT backlight (GPIO13) and the WS2812 LED
 | TFT SPI: MOSI(SDA) / CLK(SCL) / DC / RST / CS | 10 / 9 / 8 / 18 / 14 |
 | TFT backlight | 13 |
 | WS2812 | 48 |
-| BOOT | 0 |
+| "voice" button (middle, between volume keys; BOOT) | 0 |
+| Right volume+ button (internet radio toggle) | 40 |
+| Left volume- button | 39 |
 | ML307R modem RX / TX (unused) | 11 / 12 |
+
+The radio button plays the URL in `DATA/radio/station.url`. When that file is
+absent, it uses the board's bundled `SYSTEM/radio/station.url`. The file contains
+one direct HTTP or HTTPS audio stream URL (not a playlist page). Voice replies
+use the priority mixer track, so the radio ducks while the agent speaks.

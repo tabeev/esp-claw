@@ -7,6 +7,12 @@
 #include "audio_hub.h"
 #include "app_claw_cli.h"
 #include "app_claw_nav_button.h"
+#if CONFIG_APP_CLAW_VOICE_BUTTON_GPIO >= 0 && CONFIG_APP_CLAW_CAP_IM_LOCAL
+#include "voice_mode.h"
+#endif
+#if CONFIG_APP_CLAW_RADIO_BUTTON_GPIO >= 0
+#include "radio_mode.h"
+#endif
 #include "app_capabilities.h"
 #if CONFIG_APP_CLAW_SYSTEM_UI_ENABLE
 #include "system_ui.h"
@@ -60,6 +66,9 @@
 #endif
 
 static const char *TAG = "app_claw";
+#if CONFIG_APP_CLAW_RADIO_BUTTON_GPIO >= 0
+static radio_mode_handle_t s_radio_mode;
+#endif
 #if CONFIG_APP_CLAW_CAP_EVENT_ROUTER
 static const char *APP_STARTUP_EVENT_SOURCE_CAP = "app_claw";
 static const char *APP_STARTUP_EVENT_TYPE = "startup";
@@ -995,6 +1004,10 @@ esp_err_t app_claw_start(const app_claw_config_t *config, claw_hw_registry_handl
 #if CONFIG_APP_CLAW_CAP_IM_LOCAL
     ESP_RETURN_ON_ERROR(claw_event_router_register_outbound_binding("web", "local_send_message"),
                         TAG, "Failed to bind Web / local IM outbound");
+#if CONFIG_APP_CLAW_VOICE_BUTTON_GPIO >= 0
+    ESP_RETURN_ON_ERROR(claw_event_router_register_outbound_binding("voice", "local_send_message"),
+                        TAG, "Failed to bind voice outbound");
+#endif
 #endif
 
 #if CONFIG_APP_CLAW_CAP_CORE
@@ -1058,6 +1071,31 @@ esp_err_t app_claw_start(const app_claw_config_t *config, claw_hw_registry_handl
 #if CONFIG_APP_CLAW_CAP_EVENT_ROUTER
     ESP_RETURN_ON_ERROR(app_claw_publish_startup_event(), TAG,
                         "Failed to publish startup event");
+#endif
+#if CONFIG_APP_CLAW_VOICE_BUTTON_GPIO >= 0 && CONFIG_APP_CLAW_CAP_IM_LOCAL
+    {
+        const voice_mode_config_t voice_config = {
+            .button_gpio = CONFIG_APP_CLAW_VOICE_BUTTON_GPIO,
+            .groq_api_key = config->groq_api_key,
+            .gemini_api_key = config->gemini_api_key,
+        };
+        esp_err_t voice_err = voice_mode_start(&voice_config);
+
+        if (voice_err != ESP_OK) {
+            ESP_LOGW(TAG, "Voice mode not started: %s", esp_err_to_name(voice_err));
+        }
+    }
+#endif
+#if CONFIG_APP_CLAW_RADIO_BUTTON_GPIO >= 0
+    if (!s_radio_mode) {
+        const radio_mode_config_t radio_config = {
+            .button_gpio = CONFIG_APP_CLAW_RADIO_BUTTON_GPIO,
+        };
+        esp_err_t radio_err = radio_mode_create(&radio_config, &s_radio_mode);
+        if (radio_err != ESP_OK) {
+            ESP_LOGW(TAG, "Radio button not started: %s", esp_err_to_name(radio_err));
+        }
+    }
 #endif
     ESP_LOGI(TAG, "App Claw runtime started");
 

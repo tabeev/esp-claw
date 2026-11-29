@@ -154,7 +154,7 @@ esp_err_t http_server_register_webim_routes(httpd_handle_t server)
         {.uri = "/ws/webim", .method = HTTP_GET, .handler = ws_handler, .is_websocket = true},
     };
     for (size_t i = 0; i < sizeof(routes) / sizeof(routes[0]); i++) {
-        esp_err_t err = httpd_register_uri_handler(server, &routes[i]);
+        esp_err_t err = http_server_register_guarded(server, &routes[i]);
         if (err != ESP_OK) return err;
     }
     return ESP_OK;

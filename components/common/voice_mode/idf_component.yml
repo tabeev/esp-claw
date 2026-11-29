@@ -1,0 +1,11 @@
+version: "0.1.0"
+description: Push-to-talk voice mode (Groq speech-to-text, Google text-to-speech)
+dependencies:
+  audio_hub:
+    path: ../audio_hub
+  audio_playback:
+    path: ../audio_playback
+  cap_im_local:
+    path: ../../claw_capabilities/cap_im_local
+  claw_core:
+    path: ../../claw_modules/claw_core

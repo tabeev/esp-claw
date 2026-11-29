@@ -74,6 +74,10 @@ esp_err_t http_server_register_lua_app_routes(httpd_handle_t server);
 esp_err_t http_server_register_wechat_routes(httpd_handle_t server);
 esp_err_t http_server_register_webim_routes(httpd_handle_t server);
 void http_server_webim_ws_fd_remove(int fd);
+/** Register a handler behind HTTP Basic authentication (password = ap_password). */
+esp_err_t http_server_register_guarded(httpd_handle_t server, const httpd_uri_t *uri);
+/** Reload the authentication password from the stored configuration. */
+void http_server_auth_refresh(void);
 esp_err_t http_server_captive_404_handler(httpd_req_t *req, httpd_err_code_t error);
 
 esp_err_t http_server_register_webim_session_routes(httpd_handle_t server);

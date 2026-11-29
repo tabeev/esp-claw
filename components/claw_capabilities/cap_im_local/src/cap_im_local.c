@@ -36,6 +36,9 @@ typedef struct {
     char default_channel[16];
     char default_sender_id[96];
     cap_im_local_outbound_callback_t outbound_callback;
+    char sink_channel[16];
+    cap_im_local_outbound_callback_t sink_callback;
+    void *sink_callback_user_ctx;
     void *outbound_callback_user_ctx;
 } cap_im_local_state_t;
 
@@ -161,6 +164,11 @@ static esp_err_t cap_im_local_send_text_impl(const char *channel,
     callback_user_ctx = s_local.outbound_callback_user_ctx;
 
     message.channel = (channel && channel[0]) ? channel : s_local.default_channel;
+    if (s_local.sink_callback && s_local.sink_channel[0] &&
+            strcmp(message.channel, s_local.sink_channel) == 0) {
+        callback = s_local.sink_callback;
+        callback_user_ctx = s_local.sink_callback_user_ctx;
+    }
     message.chat_id = chat_id;
     message.text = text;
     message.timestamp_ms = cap_im_local_now_ms();
@@ -343,6 +351,26 @@ esp_err_t cap_im_local_set_outbound_callback(cap_im_local_outbound_callback_t ca
 
     s_local.outbound_callback = callback;
     s_local.outbound_callback_user_ctx = user_ctx;
+    cap_im_local_unlock();
+    return ESP_OK;
+}
+
+esp_err_t cap_im_local_set_channel_sink(const char *channel,
+                                        cap_im_local_outbound_callback_t callback,
+                                        void *user_ctx)
+{
+    esp_err_t err;
+
+    if (!channel || !channel[0] || strlen(channel) >= sizeof(s_local.sink_channel)) {
+        return ESP_ERR_INVALID_ARG;
+    }
+    err = cap_im_local_lock();
+    if (err != ESP_OK) {
+        return err;
+    }
+    strlcpy(s_local.sink_channel, channel, sizeof(s_local.sink_channel));
+    s_local.sink_callback = callback;
+    s_local.sink_callback_user_ctx = user_ctx;
     cap_im_local_unlock();
     return ESP_OK;
 }

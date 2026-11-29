@@ -12,6 +12,9 @@
 #include "esp_log.h"
 #include "iot_button.h"
 #include "system_ui.h"
+#if CONFIG_APP_CLAW_VOICE_BUTTON_GPIO >= 0 && CONFIG_APP_CLAW_CAP_IM_LOCAL
+#include "voice_mode.h"
+#endif
 
 #define NAV_BUTTON_ACTIVE_LEVEL 0
 #define NAV_BUTTON_LONG_PRESS_MS 600
@@ -25,6 +28,11 @@ static void nav_button_cb(void *button_handle, void *user_data)
     system_ui_nav_t nav = (system_ui_nav_t)(uintptr_t)user_data;
 
     (void)button_handle;
+#if CONFIG_APP_CLAW_VOICE_BUTTON_GPIO >= 0 && CONFIG_APP_CLAW_CAP_IM_LOCAL
+    if (voice_mode_is_active()) {
+        return;     /* the button is being used for push-to-talk */
+    }
+#endif
     if (system_ui_navigate(nav) != ESP_OK) {
         ESP_LOGW(TAG, "UI navigation event dropped");
     }

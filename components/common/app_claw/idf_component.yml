@@ -7,6 +7,12 @@ dependencies:
   audio_hub:
     path: ../audio_hub
 
+  voice_mode:
+    path: ../voice_mode
+
+  radio_mode:
+    path: ../radio_mode
+
   cap_boards:
     path: ../../claw_capabilities/cap_boards
 

@@ -14,6 +14,7 @@ endif()
 
 set(http_server_srcs
     "http_server_core.c"
+    "http_server_auth.c"
     "http_server_assets.c"
     "http_server_capabilities_api.c"
     "http_server_config_api.c"
@@ -31,6 +32,7 @@ set(http_server_requires
     app_config
     app_claw
     esp_http_server
+    mbedtls
     heap
 )
 
