@@ -22,3 +22,9 @@ CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
 
 # BOOT button (GPIO0) navigates the system UI: click = next app, long press = open/select
 CONFIG_APP_CLAW_NAV_BUTTON_GPIO=0
+
+# Push-to-talk "voice" button = the middle button between volume down and up (GPIO0, BOOT): hold ~0.4 s and speak (STT: Groq, TTS: Google)
+CONFIG_APP_CLAW_VOICE_BUTTON_GPIO=0
+
+# Right volume+ button (GPIO40): press to start or stop internet radio.
+CONFIG_APP_CLAW_RADIO_BUTTON_GPIO=40

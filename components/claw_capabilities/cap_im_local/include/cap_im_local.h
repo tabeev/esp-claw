@@ -41,6 +41,13 @@ esp_err_t cap_im_local_register_group(void);
 esp_err_t cap_im_local_set_config(const cap_im_local_config_t *config);
 esp_err_t cap_im_local_set_outbound_callback(cap_im_local_outbound_callback_t callback,
                                              void *user_ctx);
+/**
+ * Route outbound messages of one channel to a dedicated callback instead of
+ * the default (web) outbound callback. Used by the voice mode.
+ */
+esp_err_t cap_im_local_set_channel_sink(const char *channel,
+                                        cap_im_local_outbound_callback_t callback,
+                                        void *user_ctx);
 esp_err_t cap_im_local_start(void);
 esp_err_t cap_im_local_stop(void);
 esp_err_t cap_im_local_send_text(const char *channel,

@@ -57,6 +57,8 @@ idf_component_register(
     PRIV_REQUIRES
         console
         button
+        voice_mode
+        radio_mode
 )
 
 # Use build-local Board Manager copies with hooks around its driver lifecycle.

@@ -47,6 +47,8 @@ typedef struct {
     char feishu_app_secret[APP_CONFIG_STR_LEN];
     char tg_bot_token[APP_CONFIG_STR_LEN];
     char tg_allowed_chat_ids[APP_CONFIG_TG_ALLOWED_IDS_LEN];
+    char groq_api_key[APP_CONFIG_STR_LEN];
+    char gemini_api_key[APP_CONFIG_STR_LEN];
     char wechat_token[APP_CONFIG_STR_LEN];
     char wechat_base_url[APP_CONFIG_STR_LEN];
     char wechat_cdn_base_url[APP_CONFIG_STR_LEN];

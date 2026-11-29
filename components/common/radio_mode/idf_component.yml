@@ -1,0 +1,10 @@
+version: "0.1.0"
+description: Internet radio playback controlled by a board button
+dependencies:
+  espressif/button: "*"
+  audio_hub:
+    path: ../audio_hub
+  audio_playback:
+    path: ../audio_playback
+  claw_core:
+    path: ../../claw_modules/claw_core

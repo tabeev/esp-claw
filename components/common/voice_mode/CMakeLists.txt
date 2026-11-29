@@ -1,0 +1,20 @@
+idf_component_register(
+    SRCS
+        "src/voice_mode.c"
+        "src/voice_stt.c"
+        "src/voice_tts.c"
+    INCLUDE_DIRS
+        "include"
+    PRIV_INCLUDE_DIRS
+        "src"
+    REQUIRES
+        esp_driver_gpio
+    PRIV_REQUIRES
+        audio_hub
+        audio_playback
+        cap_im_local
+        claw_core
+        esp_http_client
+        esp-tls
+        mbedtls
+)
